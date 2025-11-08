@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Guru</title>
+    <meta name="description" content="Aplikasi web untuk mengelola absensi siswa oleh guru">
+    <meta name="theme-color" content="#4361ee">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <div class="logo-text">Absensi Guru</div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <span class="nav-icon">📈</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="students">
+                        <span class="nav-icon">👨‍🎓</span>
+                        <span>Manajemen Siswa</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="attendance">
+                        <span class="nav-icon">✅</span>
+                        <span>Ambil Absensi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="reports">
+                        <span class="nav-icon">📋</span>
+                        <span>Rekapan</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-avatar">GS</div>
+                    <span>Guru Smith</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="stats-container">
+                    <div class="stat-card primary">
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Total Siswa</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-value" id="presentToday">0</div>
+                        <div class="stat-label">Hadir Hari Ini</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value" id="absentToday">0</div>
+                        <div class="stat-label">Tidak Hadir Hari Ini</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-value" id="classesCount">15</div>
+                        <div class="stat-label">Kelas</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Aksi Cepat</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" data-page="attendance">Ambil Absen Hari Ini</button>
+                        <button class="btn btn-success" data-page="reports">Lihat Rekapan</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Aktivitas Terbaru</h2>
+                    </div>
+                    <div id="recentActivity">
+                        <p>Tidak ada aktivitas terbaru.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Management Page -->
+            <div id="students" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Manajemen Siswa</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="addStudentBtn">Tambah Siswa</button>
+                            <button class="btn btn-outline" id="importCsvBtn">Import CSV</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Pilih Kelas</label>
+                        <select class="form-select" id="classFilter">
+                            <option value="">Semua Kelas</option>
+                            <!-- Kelas akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Kelas</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Data siswa akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Page -->
+            <div id="attendance" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Ambil Absensi Harian</h2>
+                        <div class="current-date" id="currentDate"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Pilih Kelas</label>
+                        <select class="form-select" id="attendanceClass">
+                            <!-- Kelas akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div id="attendanceForm" class="attendance-form">
+                        <div class="attendance-list" id="attendanceList">
+                            <!-- Daftar siswa untuk absensi akan diisi oleh JavaScript -->
+                        </div>
+                        
+                        <div class="attendance-actions">
+                            <button class="btn btn-primary" id="saveAttendanceBtn">Simpan Absensi Hari Ini</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Rekapan Absensi Semester</h2>
+                    </div>
+                    
+                    <div class="report-filters">
+                        <div class="form-group">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-select" id="reportClass">
+                                <!-- Kelas akan diisi oleh JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Periode</label>
+                            <select class="form-select" id="reportPeriod">
+                                <option value="ganjil">Semester Ganjil</option>
+                                <option value="genap">Semester Genap</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-primary" id="generateReportBtn">Tampilkan Rekapan</button>
+                            <button class="btn btn-success" id="exportReportBtn">Ekspor ke Excel</button>
+                        </div>
+                    </div>
+                    
+                    <div id="reportResults" class="report-results">
+                        <!-- Hasil rekapan akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings" class="page">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Pengaturan</h2>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <h3>Zona Berbahaya</h3>
+                        <p>Tindakan di bawah ini akan menghapus semua data secara permanen dan tidak dapat dibatalkan.</p>
+                        <button class="btn btn-danger" id="resetDataBtn">Reset Semua Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Student -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="studentModalTitle">Tambah Siswa</h3>
+                <button class="modal-close" id="closeStudentModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <input type="hidden" id="studentId">
+                    <div class="form-group">
+                        <label class="form-label" for="studentNIS">NIS</label>
+                        <input type="text" class="form-control" id="studentNIS" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentName">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="studentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="studentClass">Kelas</label>
+                        <select class="form-select" id="studentClass" required>
+                            <!-- Kelas akan diisi oleh JavaScript -->
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelStudentBtn">Batal</button>
+                <button class="btn btn-primary" id="saveStudentBtn">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Reset Confirmation -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Konfirmasi Tindakan</h3>
+                <button class="modal-close" id="closeResetModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">⚠️</div>
+                <p>Apakah Anda benar-benar yakin ingin mereset SEMUA data absensi? Tindakan ini akan menghapus permanen seluruh riwayat absensi siswa di semua kelas dan tidak dapat dibatalkan.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelResetBtn">Batal</button>
+                <button class="btn btn-danger" id="confirmResetBtn">Ya, Saya Paham dan Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Final Reset Confirmation -->
+    <div class="modal" id="finalResetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Konfirmasi Akhir</h3>
+                <button class="modal-close" id="closeFinalResetModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">🚨</div>
+                <p>Ini adalah peringatan terakhir. Untuk mengonfirmasi, silakan ketik kata 'HAPUS' (dalam huruf besar) di kolom di bawah ini untuk melanjutkan.</p>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="resetConfirmationInput" placeholder="Ketik HAPUS di sini">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelFinalResetBtn">Batal</button>
+                <button class="btn btn-danger" id="finalResetBtn" disabled>Reset Data Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
